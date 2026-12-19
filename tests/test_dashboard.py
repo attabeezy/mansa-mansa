@@ -11,8 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests"))
 
 from test_analysis import data, row
-from sme_insight.analysis import parse_csv, analyze
-from sme_insight.presentation import flow_buckets, ledger_rows, balance_points
+from mansa_mansa.analysis import parse_csv, analyze
+from mansa_mansa.presentation import flow_buckets, ledger_rows, balance_points
 
 
 class PresentationTests(unittest.TestCase):
@@ -57,7 +57,7 @@ class DashboardTests(unittest.TestCase):
         return AppTest.from_file(str(ROOT / "streamlit_app.py"), default_timeout=30).run()
 
     def test_all_views_and_note_navigation_business_isolation(self):
-        from sme_insight.dashboard import PAGES
+        from mansa_mansa.dashboard import PAGES
         app = self.app()
         self.assertEqual(len(app.exception), 0)
         self.assertEqual(len(app.metric), 4)
@@ -100,7 +100,7 @@ class DashboardTests(unittest.TestCase):
         app.radio(key="navigation").set_value("Review & export").run()
         app.text_area(key="note_widget_review_notes").set_value("Old file note").run()
         content = (ROOT / "sample_data" / "fabricated_transactions.csv").read_bytes() + b"\n"
-        with patch("sme_insight.dashboard.Path.read_bytes", return_value=content):
+        with patch("mansa_mansa.dashboard.Path.read_bytes", return_value=content):
             app.run()
         self.assertEqual(app.text_area(key="note_widget_review_notes").value, "")
         app.radio(key="source").set_value("Upload transaction CSV").run()
@@ -108,13 +108,13 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(len(app.metric), 0)
 
     def test_sparse_zero_unknown_and_ambiguous_balance_views(self):
-        from sme_insight.dashboard import PAGES
+        from mansa_mansa.dashboard import PAGES
         content = data(row(amount="0", balance_after="50", counterparty_id="", category="other"),
                        row(transaction_id="T2", amount="0", balance_after="60", counterparty_id="", category="other"),
                        row(transaction_id="T3", amount="0", balance_after="", counterparty_id="", category="other"))
         result = analyze(parse_csv(content), "SHOP")
         self.assertIsNone(result["account_balances"][0]["latest_observed_balance"])
-        with patch("sme_insight.dashboard.Path.read_bytes", return_value=content):
+        with patch("mansa_mansa.dashboard.Path.read_bytes", return_value=content):
             app = self.app()
             for page in PAGES:
                 app.radio(key="navigation").set_value(page).run()

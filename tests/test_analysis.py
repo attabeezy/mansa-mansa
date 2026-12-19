@@ -10,8 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from sme_insight.analysis import FIELDS, ValidationError, analyze, parse_csv, source_hash
-from sme_insight.reporting import html_report, json_report, review_bundle, table_csv
+from mansa_mansa.analysis import FIELDS, ValidationError, analyze, parse_csv, source_hash
+from mansa_mansa.reporting import html_report, json_report, review_bundle, table_csv
 
 
 def row(**overrides):
