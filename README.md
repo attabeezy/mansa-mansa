@@ -54,7 +54,7 @@ mapping are not supported. Each business uses one currency.
 ## Offline reports
 
 ```bash
-uv run --locked sme-insight sample_data/fabricated_transactions.csv --business DEMO_MARKET_SHOP --output reports
+uv run --locked mansa-mansa sample_data/fabricated_transactions.csv --business DEMO_MARKET_SHOP --output reports
 ```
 
 This writes `evidence.html` (printable to PDF from a browser) and
